@@ -2,7 +2,7 @@
 
 // Compound data types can group multiple values into one type. 
 // Rust has two primitive compound types: tuples and arrays.
-// arrays, tuples, slices, structs, enums, and unions.
+// arrays, tuples, slices, structs, enums, unions, and strings (sliced strings).
 
 //array type
 // An array is a fixed-size collection of values of the same type. Arrays are created using
@@ -86,6 +86,29 @@ fn main() {
     unsafe {
         println!("My union holds an integer: {}", my_union.i);
     }
+}
+
+//string type
+// A string is a dynamically-sized collection of characters. Rust has two main string types:
+// 1. `str` - a string slice, which is a reference to a string
+// 2. `String` - a growable, heap-allocated string 
+fn main() {
+    let my_string: String = String::from("Hello, world!"); // create a new String
+    let my_str: &str = &my_string; // create a string slice from the String
+
+    println!("String: {}", my_string);
+    println!("String slice: {}", my_str);
+}
+
+//slice string type
+// A string slice is a reference to a portion of a string. String slices are created using 
+// the `&` operator and can be used to borrow a portion of a string without taking ownership of it.
+fn main() {
+    let my_string: String = String::from("Hello, world!"); // create a new String
+    let my_str: &str = &my_string[0..5]; // create a string slice from the String
+
+    println!("String: {}", my_string);
+    println!("String slice: {}", my_str);
 }
 
 // Rust has several compound data types, including arrays, tuples, slices, 
